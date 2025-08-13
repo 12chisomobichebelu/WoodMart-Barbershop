@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WoodMart Barbershop</title>
+  <!-- Site Icon -->
+  <link rel="icon" type="image/png" href="img/ChatGPT_Image_Aug_13__2025__09_44_51_PM-removebg-preview.png" style="border-radius: 100%;">
+  <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+     #preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        /* ===== Back to Top Button ===== */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ac8c67;
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 50%;
+            padding: 10px 15px;
+            font-size: 18px;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+        }
+        #backToTop:hover {
+            background: #0056b3;
+        }
+
+        /* ===== Responsive Navbar Fix ===== */
+        .navbar-nav {
+            text-align: center;
+        }
+        .nav-item {
+            margin: 5px 0;
+        }
+    body {
+      padding-top: 80px;
+    }
+    .nav-item {
+      margin: 0.1%;
+      color: white !important;
+    }
+
+    .cart-wishlist {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-wishlist a {
+      color: white;
+      margin: 15px;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    .cart-total {
+      margin-left: 5px;
+      font-size: 18px;
+    }
+
+    .offcanvas-header {
+      border-bottom: 1px solid #ccc;
+    }
+
+    .offcanvas-body a {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+      display: block;
+      margin: 10px 0;
+    }
+
+    .offcanvas-body a:hover {
+     color: #000;
+    }
+
+    @media (min-width: 992px) {
+      .mobile-only {
+        display: none !important;
+      }
+    }
+
+    /* Make toggler icon white */
+    .navbar-toggler {
+      border-color: white;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* Responsive fixes */
+    @media (max-width: 767.98px) {
+      h1 {
+        font-size: 2rem !important;
+      }
+      button {
+        font-size: 14px !important;
+        padding: 10px 20px !important;
+      }
+    }
+  </style>
+</head>
+<body style="background-color: #435454;">
+  <div id="preloader">
+       <img src="img/1488.gif" alt="">
+    </div>
+<nav class="navbar navbar-expand-lg fixed-top bg-body-tertiary" style="background-color: #435454 !important;height: 13vh;">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white d-lg-none" href="#"><img src="img/barbershop-logo.svg" alt=""></a>
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center d-none d-lg-block">
+      <div class="row w-100 align-items-center">
+        <div class="col-lg-2 text-center my-2 my-lg-0">
+          <button style="border: none; color: black; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-weight: 500; padding: 10px 20px;">BOOK NOW</button>
+        </div>
+
+        <div class="col-lg-8 text-center">
+          <ul class="navbar-nav justify-content-center flex-wrap">
+            <li class="nav-item"><a class="nav-link active" href="#" style="color: white; font-weight: 700;margin-top: 70%;">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" style="color: white; font-weight: 700;margin-top: 50%;">Our Team</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" style="color: white; font-weight: 700;margin-top: 55%;">Portfolio</a></li>
+            <img style="margin: 3%;" src="img/barbershop-logo.svg" alt="">
+            <li class="nav-item"><a class="nav-link" href="#" style="color: white; font-weight: 700;margin-top: 50%;">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" style="color: white; font-weight: 700;margin-top: 70%;">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" style="color: white; font-weight: 700;margin-top: 55%;">Find Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 text-center my-2 my-lg-0">
+          <div class="cart-wishlist">
+            <a href="#" title="Wishlist"><i class="far fa-heart"></i><span>0</span></a>
+            <a href="#" title="Cart"><i class="fas fa-shopping-cart"></i><span>0</span></a>
+            <span style="color: white;">/</span>
+            <span class="cart-total text-white">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+  <div class="offcanvas-header">
+  <img id="mobileNavLabel" class="offcanvas-title" src="img/barbershop-logo.svg" alt="">
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <a href="#">Home</a>
+    <a href="#">Our Team</a>
+    <a href="#">Portfolio</a>
+    <a href="#">Services</a>
+    <a href="#">Find Us</a>
+    <hr />
+  </div>
+</div>
+
+
+<div class="text-center" style="background-color: #435454; padding-top: 9%;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-1 d-none d-lg-block"></div>
+      <div class="col-lg-10 col-12">
+        <h1 style="color: white; font-size: 450%; margin-top: 10%; font-weight: 580;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">YOUR TRADITIONAL FAMILY BARBERS</h1>
+        <p style="font-size: 18px; color: white; font-weight: 700;">Call for booking: <i class="fa fa-phone" style="margin: 2%;"></i>(405) 555-0128</p>
+        <button style="background-color: #ac8c67;color: white;border: none;padding: 2%;padding-left: 4%;padding-right: 4%;font-weight: 600;" class="mb-5">BOOK NOW</button>
+      </div>
+      <div class="col-lg-1 d-none d-lg-block"></div>
+    </div>
+  </div>
+</div>
+
+<img style="width: 100%;height: 80vh;object-fit: cover;" class="mb-5" src="img/young-african-american-man-visiting-barbershop.jpg" alt="">
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12 mb-5">
+      <div style="border-top: white solid 5px;">
+        <h1 style="text-align: center;color: white;" class="mt-4">There are people who go beyond their activities and create something cool and exclusive, influencing the world around them and setting trends. <span style="text-decoration: underline;">Woodmart Hair & Beard</span> has gathered just such people—the most talented masters of their craft.</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12 mb-5">
+      <img src="img/barbershop-teammembers.jpg" alt="" style="width: 100%;">
+      <div style="text-align: center;" class="mt-3">
+        <span style="color: white; font-size: 25px; font-weight: 600;">Geoffrey Mott</span>
+        <span style="color: white; font-size: 50px; font-weight: 800;">.</span>
+        <span style="color: white; font-size: 25px; font-weight: 600;">Darron Kulikowski</span>
+        <span style="color: white; font-size: 50px; font-weight: 800;">.</span>
+        <span style="color: white; font-size: 25px; font-weight: 600;">Thad Eddings</span>
+        <span style="color: white; font-size: 50px; font-weight: 800;">.</span>
+        <span style="color: white; font-size: 25px; font-weight: 600;">Pedro Huard</span>
+        <span style="color: white; font-size: 50px; font-weight: 800;">.</span>
+        <span style="color: white; font-size: 25px; font-weight: 600;">Darron Kulikowski</span>
+        <span style="color: white; font-size: 50px; font-weight: 800;">.</span>
+        <span style="color: white; font-size: 25px; font-weight: 600;">Daryl Nehls</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<section style="background-color: #435454; padding: 2rem;">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="d-grid gap-3" style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          grid-auto-rows: 200px;
+          gap: 20px;
+        ">
+     
+          <div style="grid-row: span 2;">
+            <img src="img/1.jpg" class="w-100 h-100 object-fit-cover rounded" alt="">
+          </div>
+
+ 
+          <div>
+            <img src="img/2.jpg" class="w-100 h-100 object-fit-cover rounded" alt="">
+          </div>
+
+        
+          <div style="grid-row: span 2;">
+            <img src="img/3.jpg" class="w-100 h-100 object-fit-cover rounded" alt="">
+          </div>
+
+          <div>
+            <img src="img/4.jpg" class="w-100 h-100 object-fit-cover rounded" alt="">
+          </div>
+
+     
+          <div>
+            <img src="img/5.jpg" class="w-100 h-100 object-fit-cover rounded" alt="">
+          </div>
+
+        
+          <div>
+            <img src="img/6.jpg" class="w-100 h-100 object-fit-cover rounded" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="background-color: #435454; color: white; padding: 4rem 0;">
+  <div class="container">
+    <h2 class="fw-bold mb-5">STYLES & SERVICES</h2>
+    <div class="row g-4 text-center">
+      
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div>
+          <img class="mb-3" src="img/clipper-cut.svg" alt="">
+          <h5 class="fw-bold">CLIPPER CUT</h5>
+          <p>This is a quick and easy way to get a short, even haircut with scissors</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div>
+           <img class="mb-3" src="img/beard-trimming.svg" alt="">
+          <h5 class="fw-bold">BEARD TRIMMING</h5>
+          <p>Beard looking its best, including trimming, shaping, and styling</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div>
+           <img class="mb-3" src="img/mens-cuts.svg" alt="">
+          <h5 class="fw-bold">MEN'S CUTS</h5>
+          <p>We will give you a classic haircut or a more modern style</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div>
+           <img class="mb-3" src="img/children-haircut.svg" alt="">
+          <h5 class="fw-bold">CHILDREN'S HAIRCUT</h5>
+          <p>We know how to make the process fun and comfortable for everyone</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold mb-4 mt-5">ADDITIONAL SERVICES</h3>
+
+    <div class="row border-bottom pb-3 mb-3">
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Camouflage of gray beard</h6>
+            <p class="fst-italic text-muted mb-0">Toning of gray hair of the beard</p>
+          </div>
+          <span class="text-muted fw-bold" style="color: #b1906c;">$20</span>
+        </div>
+      </div>
+      <div class="col-md-6 mt-4 mt-md-0">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Camouflage gray complex</h6>
+            <p class="fst-italic text-muted mb-0">Toning of gray beard and head in the complex</p>
+          </div>
+          <span class="text-muted fw-bold">$35</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row border-bottom pb-3 mb-4">
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Camouflage of gray hair</h6>
+            <p class="fst-italic text-muted mb-0">Toning of gray hair of the head</p>
+          </div>
+          <span class="text-muted fw-bold">$25</span>
+        </div>
+      </div>
+      <div class="col-md-6 mt-4 mt-md-0">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Hair styling</h6>
+            <p class="fst-italic text-muted mb-0">Performed with a hair dryer and comb</p>
+          </div>
+          <span class="text-muted fw-bold">$10</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="fw-bold mb-4">SHAVING</h3>
+    <div class="row border-bottom pb-3 mb-3">
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Royal shave</h6>
+            <p class="fst-italic text-muted mb-0">Royal Shave with a dangerous razor</p>
+          </div>
+          <span class="text-muted fw-bold">$25</span>
+        </div>
+      </div>
+      <div class="col-md-6 mt-4 mt-md-0">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Head shave</h6>
+            <p class="fst-italic text-muted mb-0">Head shave with a dangerous razor</p>
+          </div>
+          <span class="text-muted fw-bold">$25</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="fw-bold mb-4 mt-5">ADDITIONAL SERVICES</h3>
+
+    <div class="row border-bottom pb-3 mb-3">
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Camouflage of gray beard</h6>
+            <p class="fst-italic text-muted mb-0">Toning of gray hair of the beard</p>
+          </div>
+          <span class="text-muted fw-bold">$20</span>
+        </div>
+      </div>
+      <div class="col-md-6 mt-4 mt-md-0">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Camouflage gray complex</h6>
+            <p class="fst-italic text-muted mb-0">Toning of gray beard and head in the complex</p>
+          </div>
+          <span class="text-muted fw-bold">$35</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row border-bottom pb-3 mb-4">
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Camouflage of gray hair</h6>
+            <p class="fst-italic text-muted mb-0">Toning of gray hair of the head</p>
+          </div>
+          <span class="text-muted fw-bold">$25</span>
+        </div>
+      </div>
+      <div class="col-md-6 mt-4 mt-md-0">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h6 class="fw-bold mb-1">Hair styling</h6>
+            <p class="fst-italic text-muted mb-0">Performed with a hair dryer and comb</p>
+          </div>
+          <span class="text-muted fw-bold" style="color: #ac8c67;">$10</span>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="#" class="btn px-5 py-2" style="background-color: #b1906c; color: white; font-weight: bold;">
+        BOOK NOW
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<div class="container mt-5 mb-5">
+  <div class="row">
+    <!-- Product 1 -->
+    <div class="col-12 col-sm-6 col-lg-4 mb-4">
+      <div class="card h-100 mx-auto" style="max-width: 18rem;">
+        <h5 class="card-title px-3 pt-3" style="font-weight: 700;">Beard Brush</h5>
+        <img src="img/brush.png" class="card-img-top px-3" alt="Beard Brush" style="height: 40vh; object-fit: contain;">
+        <div class="card-body">
+          <span class="card-text" style="color: #bbbbbb;font-weight: 800;text-decoration: line-through;">$10.38</span><br>
+          <span class="card-text" style="color: #ac8c67;font-weight: 800;">$8.82</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Product 2 -->
+    <div class="col-12 col-sm-6 col-lg-4 mb-4">
+      <div class="card h-100 mx-auto" style="max-width: 18rem;">
+        <h5 class="card-title px-3 pt-3" style="font-weight: 700;">Beard Comb</h5>
+        <img src="img/comb.png" class="card-img-top px-3" alt="Beard Comb" style="height: 43vh; object-fit: contain;">
+        <div class="card-body">
+          <span class="card-text" style="color: #ac8c67;font-weight: 800;">$8.20</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Product 3 -->
+    <div class="col-12 col-sm-6 col-lg-4 mb-4">
+      <div class="card h-100 mx-auto" style="max-width: 18rem;">
+        <h5 class="card-title px-3 pt-3" style="font-weight: 700;">Beard Oil 10ml</h5>
+        <img src="img/perfume.png" class="card-img-top px-3" alt="Beard Oil" style="height: 43vh; object-fit: contain;">
+        <div class="card-body">
+          <span class="card-text" style="color: #ac8c67;font-weight: 800;">$8.82</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Product 4 -->
+    <div class="col-12 col-sm-6 col-lg-4 mb-4">
+      <div class="card h-100 mx-auto" style="max-width: 18rem;">
+        <h5 class="card-title px-3 pt-3" style="font-weight: 700;">Beard Oil</h5>
+        <img src="img/oil.png" class="card-img-top px-3" alt="Beard Oil" style="height: 47vh; object-fit: contain;">
+        <div class="card-body">
+          <span class="card-text" style="color: #ac8c67;font-weight: 800;">$8.82</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Product 5 -->
+    <div class="col-12 col-sm-6 col-lg-4 mb-4">
+      <div class="card h-100 mx-auto" style="max-width: 18rem;">
+        <h5 class="card-title px-3 pt-3" style="font-weight: 700;">Beard Soap</h5>
+        <img src="img/soap.png" class="card-img-top px-3" alt="Beard Soap" style="height: 43vh; object-fit: contain;">
+        <div class="card-body">
+          <span class="card-text" style="color: #bbbbbb;font-weight: 800;text-decoration: line-through;">$10.38</span><br>
+          <span class="card-text" style="color: #ac8c67;font-weight: 800;">$8.20</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Product 6 -->
+    <div class="col-12 col-sm-6 col-lg-4 mb-4">
+      <div class="card h-100 mx-auto" style="max-width: 18rem;">
+        <h5 class="card-title px-3 pt-3" style="font-weight: 700;">Beard Powder</h5>
+        <img src="img/powder.png" class="card-img-top px-3" alt="Beard Powder" style="height: 47vh; object-fit: contain;">
+        <div class="card-body">
+          <span class="card-text" style="color: #ac8c67 !important;font-weight: 800;">$8.82</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3938.8487614186033!2d7.3114996!3d9.1681125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104dd99e203e2ff9%3A0x8a37927ba154a7aa!2sDUNAMIS%20MILLIONAIRES%20QUARTERS%2C%20BYAZHIN%20KUBWA!5e0!3m2!1sen!2sng!4v1755021027751!5m2!1sen!2sng" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+
+
+<div class="container-fluid mt-5 mb-5">
+  <div class="row">
+  <div class="col-lg-3" style="color: white;text-align: justify;line-height: 20px;">
+    <h5 style="" class="mb-3">Social Links</h5>
+    <p style="color: #bbbbbb;font-weight: 600;">Facebook</p>
+    <p style="color: #bbbbbb;font-weight: 600;">X(Twitter)</p>
+    <p style="color: #bbbbbb;font-weight: 600;">Instagram</p>
+    <p style="color: #bbbbbb;font-weight: 600;">Youtube</p>
+  </div>
+  <div class="col-lg-9   mt-5">
+    <div style="background-color: white;width: 100%;height: 100%;">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-lg-2 mt-4">
+            <i style="font-size: 500%;text-align: center;" class="fas fa-envelope"></i>
+          </div>
+          <div class="col-lg-8 mt-4">
+            <h3 style="font-weight: 700;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">We are waiting for your questions!</h3>
+            <p style="">We are always open to you, feel free to communicate with our team</p>
+          </div>
+          <div class="col-lg-2 mt-5">
+            <button style="background-color: #ac8c67;color: white;border: none;padding: 10%;padding-left: 4%;padding-right: 4%;font-weight: 600;" class="mb-5">ASK A QUESTION</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<div style="border-top: #bbbbbb solid 1px;">
+  <p style="text-align: center;color: white;" class="mt-4 mb-4">Based on <strong>WoodMart</strong> theme 2025 <strong>WooCommerce Themes.</strong></p>
+</div>
+ <button id="backToTop">&#8679;</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+ <script>
+        // Preloader
+      // Preloader with delay
+$(window).on('load', function() {
+    setTimeout(function() {
+        $('#preloader').fadeOut('slow');
+    }, 1500); // 1500ms = 1.5 seconds delay
+});
+
+        // Back to top button
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 200) {
+                $('#backToTop').fadeIn();
+            } else {
+                $('#backToTop').fadeOut();
+            }
+        });
+        $('#backToTop').click(function() {
+            $('html, body').animate({ scrollTop: 0 }, 800);
+        });
+    </script>
+</body>
+</html>
