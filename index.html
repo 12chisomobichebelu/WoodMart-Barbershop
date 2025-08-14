@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>WoodMart Barbershop</title>
-  <!-- Site Icon -->
   <link rel="icon" type="image/png" href="img/ChatGPT_Image_Aug_13__2025__09_44_51_PM-removebg-preview.png" style="border-radius: 100%;">
   <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
@@ -23,8 +22,6 @@
             width: 3rem;
             height: 3rem;
         }
-
-        /* ===== Back to Top Button ===== */
         #backToTop {
             position: fixed;
             bottom: 20px;
@@ -41,10 +38,8 @@
             z-index: 999;
         }
         #backToTop:hover {
-            background: #0056b3;
+            background: #ac8c67;
         }
-
-        /* ===== Responsive Navbar Fix ===== */
         .navbar-nav {
             text-align: center;
         }
@@ -98,16 +93,12 @@
         display: none !important;
       }
     }
-
-    /* Make toggler icon white */
     .navbar-toggler {
       border-color: white;
     }
     .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
-
-    /* Responsive fixes */
     @media (max-width: 767.98px) {
       h1 {
         font-size: 2rem !important;
@@ -544,15 +535,11 @@
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
  <script>
-        // Preloader
-      // Preloader with delay
 $(window).on('load', function() {
     setTimeout(function() {
         $('#preloader').fadeOut('slow');
-    }, 1500); // 1500ms = 1.5 seconds delay
+    }, 1500); // 1500
 });
-
-        // Back to top button
         $(window).scroll(function() {
             if ($(this).scrollTop() > 200) {
                 $('#backToTop').fadeIn();
@@ -565,4 +552,5 @@ $(window).on('load', function() {
         });
     </script>
 </body>
+
 </html>
